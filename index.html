@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Ali | Painter Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Aladin&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL RESET */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #111;
+  color: #eee;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+a {text-decoration:none; color:inherit;}
+img {display:block; width:100%; height:auto; border-radius:12px; transition: transform 0.5s ease;}
+
+/* HERO SECTION */
+header {
+  position: relative;
+  height: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  perspective: 1500px;
+}
+#hero-video {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  z-index:0;
+  filter: brightness(0.5) contrast(1.1);
+}
+#hero-text {
+  position: relative;
+  z-index:1;
+  text-align:center;
+}
+#hero-text h1 {
+  font-family: 'Aladin', cursive;
+  font-size: 8vw;
+  color: white;
+  text-shadow: 0 0 20px #ff4c91, 0 0 50px rgba(255,255,255,0.2);
+}
+#hero-text p {
+  font-size: 1.3rem;
+  color: #ccc;
+  margin-top: 15px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* ABOUT SECTION */
+section.about {
+  padding:20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+.heading-design {
+  text-align:center;
+  font-family:'Aladin', cursive;
+  font-size:3.5rem;
+  color:#fff;
+  margin-bottom: 30px;
+  position:relative;
+}
+.heading-design::after {
+  content:'';
+  display:block;
+  width:80px;
+  height:4px;
+  background:#ff4c91;
+  margin:0 auto 0;
+  border-radius:3px;
+}
+.about-cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+.about-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius:25px;
+  padding:30px;
+  text-align:center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.about-box:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow:0 30px 60px rgba(255,255,255,0.03);
+}
+.about-box h3 {
+  font-family:'Aladin',cursive;
+  font-size:2rem;
+  margin-bottom:15px;
+  color:#ff4c91;
+}
+.about-box p {
+  color:#ccc;
+  font-size:1rem;
+}
+
+/* ABSTRACT GALLERY */
+section.gallery {
+  padding: 20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+section.gallery h2 {
+  text-align:center;
+  font-family:'Aladin',cursive;
+  font-size:3rem;
+  color:#fff;
+  margin-bottom:60px;
+}
+.abstract-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+  justify-items: center;
+  margin:0 auto;
+}
+.abstract-item {
+  position: relative;
+  transition: transform 0.5s ease;
+}
+.abstract-item img {
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  cursor: pointer;
+  width: 100%;
+  max-width: 250px;
+  transform: rotate(calc(-10deg + 20deg * var(--i)));
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.abstract-item:hover img {
+  transform: scale(1.1) rotate(0deg);
+  box-shadow: 0 25px 50px rgba(255,255,255,0.09);
+}
+
+/* MODAL */
+#imgModal {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  opacity:0;
+  visibility:hidden;
+  transition: opacity 0.5s ease;
+  z-index:100;
+}
+#imgModal.show {opacity:1; visibility:visible;}
+#imgModal img {
+  height: 300px;
+  width: auto;
+  object-fit: contain;
+  border: 12px;
+}
+#imgModal span {
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:2rem;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero-text h1{font-size:6vw;}
+  #hero-text p{font-size:1.1rem;}
+}
+@media(max-width:768px){
+  #hero-text h1{font-size:4vw;}
+  #hero-text p{font-size:1rem;}
+  .about-cards{grid-template-columns:1fr;}
+  .abstract-item img{max-width:180px;}
+}
+@media(max-width:480px){
+  header{
+    height: 450px;
+  }
+  #hero-text h1{font-size:80px;}
+  #hero-text p{font-size:small;}
+  .abstract-item img{max-width:150px;}
+  .abstract-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 2fr));
+  gap: 20px;
+}
+.heading-design {
+    font-size: 40px;
+}
+}
+
+/* CONTACT FORM STYLING */
+.contact-card {
+  max-width: 650px;
+  margin: 50px auto 80px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.contact-card form input,
+.contact-card form textarea {
+  width: 100%;
+  padding: 18px 20px;
+  margin-bottom: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s, background 0.3s;
+}
+
+.contact-card form input:focus,
+.contact-card form textarea:focus {
+  border: 2px solid #ff4c91;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.contact-card form textarea {
+  min-height: 160px;
+  resize: none;
+}
+
+.contact-card form button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff4c91, #ff6fa1);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.contact-card form button:active {
+  transform: scale(0.98);
+  background: linear-gradient(135deg, #e03e7d, #ff5a95);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .contact-card {
+    padding: 35px 25px;
+    width: 95%;
+    margin-bottom: 30px;
+  }
+  .contact-card form input,
+  .contact-card form textarea {
+    padding: 14px 15px;
+    margin-bottom: 20px;
+  }
+  .contact-card form button {
+    padding: 15px;
+    font-size: 1rem;
+  }
+}
+/* FOOTER STYLING */
+.footer {
+  background: rgba(255,255,255,0.05);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  padding: 30px 20px;
+  text-align: center;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-name {
+  font-size: 1.2rem;
+  color: #ff4c91;
+  font-family: 'Aladin', cursive;
+}
+
+.footer-social a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: #ff4c91;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .footer-social a {
+    margin: 0 8px;
+    font-size: 0.9rem;
+  }
+  .footer-name {
+    font-size: 1rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header>
+  <video autoplay muted loop playsinline id="hero-video">
+    <source src="bg.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <div id="hero-text">
+    <h1>Surat Ali</h1>
+    <p>Painter | Visual Storyteller | Creator of Emotions</p>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about">
+  <h2 class="heading-design">Professional Overview</h2>
+  <div class="about-cards">
+    <div class="about-box">
+      <h3>Master of Colors</h3>
+      <p>Surat Ali brings life to canvases, expressing emotions visually.</p>
+    </div>
+    <div class="about-box">
+      <h3>Innovative Techniques</h3>
+      <p>Each artwork combines traditional and modern styles for unique textures.</p>
+    </div>
+    <div class="about-box">
+      <h3>Emotional Storytelling</h3>
+      <p>Paintings narrate journeys, inviting personal reflection.</p>
+    </div>
+    <div class="about-box">
+      <h3>Global Inspirations</h3>
+      <p>Inspiration from cultures and landscapes across the world.</p>
+    </div>
+    <div class="about-box">
+      <h3>Artistic Versatility</h3>
+      <p>Excels in multiple mediums, from acrylics to watercolors and beyond.</p>
+    </div>
+    <div class="about-box">
+      <h3>Exhibition Experience</h3>
+      <p>Showcased artworks in galleries and events internationally.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ABSTRACT GALLERY -->
+<section class="gallery">
+  <h2 class="heading-design">Art Gallery</h2>
+  <div class="abstract-grid">
+    <!-- 18 images -->
+    <div class="abstract-item"><img src="images/1.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/2.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/3.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/4.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/5.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/6.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/7.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/8.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/9.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/10.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/11.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/12.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/13.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/14.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/15.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/16.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/17.jpg" alt=""></div>
+    <div class="abstract-item"><img src="images/18.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="imgModal"><span id="closeModal">&times;</span><img src="" alt="Gallery Image"></div>
+
+<!-- CONTACT US -->
+<section class="contact">
+  <h2 class="heading-design">Contact Us</h2>
+  <div class="contact-card">
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="tel" id="phone" placeholder="Phone" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</section>
+<script>
+// WhatsApp submission
+const contactForm = document.getElementById('contactForm');
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if(name && email && phone && message){
+    const whatsappNumber = "+923402444071";
+    const text = `Name: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AMessage: ${message}`;
+    const whatsappURL = `https://wa.me/${whatsappNumber.replace('+','')}?text=${text}`;
+    window.open(whatsappURL, '_blank');
+    contactForm.reset();
+  } else {
+    alert('Please fill all fields.');
+  }
+});
+</script>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <p class="footer-name">Surat Ali | Painter & Visual Storyteller</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+      <a href="https://www.twitter.com/" target="_blank">Twitter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Surat Ali. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Assign random rotation to images
+const abstractItems = document.querySelectorAll('.abstract-item img');
+abstractItems.forEach(img => {
+  img.style.setProperty('--i', Math.random());
+});
+
+// Modal functionality
+const images = document.querySelectorAll('.abstract-item img');
+const modal = document.getElementById('imgModal');
+const modalImg = modal.querySelector('img');
+const close = document.getElementById('closeModal');
+images.forEach(img => {
+  img.addEventListener('click', () => {
+    modal.classList.add('show');
+    modalImg.src = img.src;
+  });
+});
+close.addEventListener('click', () => modal.classList.remove('show'));
+modal.addEventListener('click', e => { if(e.target === modal){ modal.classList.remove('show'); }});
+</script>
+
+</body>
+</html>
